@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Login - Secure Login System{% endblock %}
+{% block content %}
+  <h2>Sign In</h2>
+  <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="username">Username</label>
+    <input id="username" name="username" value="{{ username or '' }}" required>
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required>
+
+    <button type="submit">Log In</button>
+  </form>
+  <p class="muted">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+{% endblock %}

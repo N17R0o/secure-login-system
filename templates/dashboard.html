@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Secure Login System{% endblock %}
+{% block content %}
+  <h2>Welcome, {{ user.username }}</h2>
+  <p class="muted">Email: {{ user.email }} | 2FA Status:
+    <strong>{{ "Enabled" if user.two_fa_enabled else "Disabled" }}</strong>
+  </p>
+
+  <hr>
+
+  {% if not user.two_fa_enabled %}
+    <h3>Enable Two-Factor Authentication (2FA)</h3>
+    <p class="muted">Scan this QR code with Google Authenticator or Authy, or enter the key manually:</p>
+    <div class="qr-box">
+      <img src="{{ qr_data_uri }}" alt="2FA QR Code">
+      <p>Manual Key: <code>{{ setup_secret }}</code></p>
+    </div>
+    <form method="POST" action="{{ url_for('enable_2fa') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="code">Enter 6-Digit Code to Confirm</label>
+      <input id="code" name="code" inputmode="numeric" maxlength="6" required>
+      <button type="submit">Activate 2FA</button>
+    </form>
+  {% else %}
+    <h3>Disable 2FA</h3>
+    <form method="POST" action="{{ url_for('disable_2fa') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="password">Confirm Current Password</label>
+      <input id="password" name="password" type="password" required>
+      <button type="submit" class="danger">Disable 2FA</button>
+    </form>
+  {% endif %}
+
+  <hr>
+
+  <form method="POST" action="{{ url_for('logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="danger">Log Out</button>
+  </form>
+{% endblock %}
