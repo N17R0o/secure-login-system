@@ -1,7 +1,7 @@
+import os
 import sqlite3
 
-DB_PATH = "users.db"
-
+DB_PATH = "/tmp/users.db" if os.environ.get("VERCEL") else "users.db"
 
 def get_connection(db_path: str = DB_PATH) -> sqlite3.Connection:
     """Open a SQLite connection returning dictionary-like Row objects."""
